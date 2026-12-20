@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+~$*
+*.zip
+paper/
+slides-old/
+slides/fonts/

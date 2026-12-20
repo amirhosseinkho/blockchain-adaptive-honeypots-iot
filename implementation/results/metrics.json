@@ -1,0 +1,549 @@
+{
+  "dataset": "synthetic CICIDS-style flows",
+  "auth": {
+    "legit_accepted": 100,
+    "legit_total": 100,
+    "mean_latency_ms": 0.062,
+    "attacks": [
+      {
+        "attack": "Rogue / unregistered device",
+        "accepted": false,
+        "approvals": 1,
+        "reason": "unknown entity",
+        "correct": true
+      },
+      {
+        "attack": "Impersonation (cloned ID+MAC, no PUF)",
+        "accepted": false,
+        "approvals": 1,
+        "reason": "attribute (PUF/MAC/ID) mismatch",
+        "correct": true
+      },
+      {
+        "attack": "Forged key (attributes stolen, no K_pr)",
+        "accepted": false,
+        "approvals": 1,
+        "reason": "EN(k_tg) failed to authenticate",
+        "correct": true
+      },
+      {
+        "attack": "Replay of captured request",
+        "accepted": false,
+        "approvals": 1,
+        "reason": "replayed tag",
+        "correct": true
+      },
+      {
+        "attack": "Fuzzing EN(k_tg)",
+        "accepted": false,
+        "approvals": 1,
+        "reason": "EN(k_tg) failed to authenticate",
+        "correct": true
+      },
+      {
+        "attack": "Delayed replay (120 s old)",
+        "accepted": false,
+        "approvals": 1,
+        "reason": "stale timestamp",
+        "correct": true
+      },
+      {
+        "attack": "Expired key lifetime",
+        "accepted": false,
+        "approvals": 1,
+        "reason": "key lifetime expired",
+        "correct": true
+      },
+      {
+        "attack": "Replay with altered tag id",
+        "accepted": false,
+        "approvals": 1,
+        "reason": "tag id does not match EN(k_tg)",
+        "correct": true
+      },
+      {
+        "attack": "Legitimate request (control)",
+        "accepted": true,
+        "approvals": 3,
+        "reason": "authenticated",
+        "correct": true
+      }
+    ],
+    "chain": {
+      "blocks": 27,
+      "transactions": 204,
+      "registered": 101,
+      "anchors": 0
+    },
+    "tamper_detected": true,
+    "tamper_block": 3,
+    "scaling": [
+      {
+        "validators": 4,
+        "byzantine": 1,
+        "ms_per_auth": 0.075,
+        "tx_per_s": 13259.4
+      },
+      {
+        "validators": 7,
+        "byzantine": 2,
+        "ms_per_auth": 0.108,
+        "tx_per_s": 9281.7
+      },
+      {
+        "validators": 10,
+        "byzantine": 3,
+        "ms_per_auth": 0.148,
+        "tx_per_s": 6746.1
+      },
+      {
+        "validators": 13,
+        "byzantine": 4,
+        "ms_per_auth": 0.179,
+        "tx_per_s": 5597.1
+      },
+      {
+        "validators": 16,
+        "byzantine": 5,
+        "ms_per_auth": 0.207,
+        "tx_per_s": 4823.0
+      }
+    ]
+  },
+  "ids": [
+    {
+      "accuracy": 0.9155874190564293,
+      "detection_rate": 0.7807017543859649,
+      "precision": 0.9881046788263284,
+      "recall": 0.7807017543859649,
+      "fnr": 0.21929824561403508,
+      "fpr": 0.005498533724340176,
+      "tp": 1246,
+      "tn": 2713,
+      "fp": 15,
+      "fn": 350,
+      "name": "RF only (all features)",
+      "per_class": {
+        "BENIGN": 0.0055,
+        "Bot": 0.7636,
+        "DDoS": 1.0,
+        "DoS Hulk": 1.0,
+        "PortScan": 1.0,
+        "SSH-Patator": 0.996,
+        "Slowloris (zero-day)": 0.0
+      }
+    },
+    {
+      "accuracy": 0.916049953746531,
+      "detection_rate": 0.7807017543859649,
+      "precision": 0.9896743447180302,
+      "recall": 0.7807017543859649,
+      "fnr": 0.21929824561403508,
+      "fpr": 0.004765395894428153,
+      "tp": 1246,
+      "tn": 2715,
+      "fp": 13,
+      "fn": 350,
+      "name": "IRF only (SIDS)",
+      "per_class": {
+        "BENIGN": 0.0048,
+        "Bot": 0.76,
+        "DDoS": 1.0,
+        "DoS Hulk": 1.0,
+        "PortScan": 1.0,
+        "SSH-Patator": 0.996,
+        "Slowloris (zero-day)": 0.0035
+      }
+    },
+    {
+      "accuracy": 0.9361702127659575,
+      "detection_rate": 0.8690476190476191,
+      "precision": 0.953920220082531,
+      "recall": 0.8690476190476191,
+      "fnr": 0.13095238095238096,
+      "fpr": 0.024560117302052785,
+      "tp": 1387,
+      "tn": 2661,
+      "fp": 67,
+      "fn": 209,
+      "name": "DCRNN only (AIDS)",
+      "per_class": {
+        "BENIGN": 0.0246,
+        "Bot": 0.3309,
+        "DDoS": 0.9928,
+        "DoS Hulk": 0.9556,
+        "PortScan": 1.0,
+        "SSH-Patator": 0.9516,
+        "Slowloris (zero-day)": 1.0
+      }
+    },
+    {
+      "accuracy": 0.9717853839037928,
+      "detection_rate": 0.9342105263157895,
+      "precision": 0.9887267904509284,
+      "recall": 0.9342105263157895,
+      "fnr": 0.06578947368421052,
+      "fpr": 0.006231671554252199,
+      "tp": 1491,
+      "tn": 2711,
+      "fp": 17,
+      "fn": 105,
+      "name": "Bi-stage IRF->DCRNN",
+      "per_class": {
+        "BENIGN": 0.0062,
+        "Bot": 0.6327,
+        "DDoS": 0.9964,
+        "DoS Hulk": 0.9879,
+        "PortScan": 1.0,
+        "SSH-Patator": 1.0,
+        "Slowloris (zero-day)": 1.0
+      },
+      "stage2_share": 0.1533
+    }
+  ],
+  "irf": {
+    "irf_history": [
+      {
+        "pass": 1,
+        "removed": [
+          "flow_iat_std_log",
+          "noise_2",
+          "noise_1",
+          "noise_3",
+          "noise_4"
+        ],
+        "promoted": [],
+        "n_features": 17,
+        "n_trees": 44
+      },
+      {
+        "pass": 2,
+        "removed": [
+          "flow_duration_log"
+        ],
+        "promoted": [
+          "psh_flag_ratio",
+          "fwd_pkt_len_mean",
+          "bytes_per_s_log",
+          "ack_flag_ratio"
+        ],
+        "n_features": 16,
+        "n_trees": 63
+      },
+      {
+        "pass": 3,
+        "removed": [
+          "fwd_bwd_ratio"
+        ],
+        "promoted": [
+          "fwd_packets"
+        ],
+        "n_features": 15,
+        "n_trees": 70
+      }
+    ],
+    "irf_features": [
+      "fwd_packets",
+      "bwd_packets",
+      "fwd_pkt_len_mean",
+      "bwd_pkt_len_mean",
+      "pkt_len_std",
+      "flow_iat_mean_log",
+      "syn_flag_ratio",
+      "ack_flag_ratio",
+      "rst_flag_ratio",
+      "psh_flag_ratio",
+      "bytes_per_s_log",
+      "packets_per_s_log",
+      "dst_port_entropy",
+      "init_win_bytes_log",
+      "payload_entropy"
+    ],
+    "irf_trees": 70,
+    "us_per_flow": 11.07
+  },
+  "adaptive": {
+    "timeline": [
+      {
+        "round": 1
+      },
+      {
+        "round": 2
+      },
+      {
+        "round": 3,
+        "LE3_zd": {
+          "stage1": 0,
+          "stage2": 5,
+          "missed": 0
+        }
+      },
+      {
+        "round": 4
+      },
+      {
+        "round": 5
+      },
+      {
+        "round": 6
+      },
+      {
+        "round": 7
+      },
+      {
+        "round": 8
+      },
+      {
+        "round": 9,
+        "LE1_zd": {
+          "stage1": 5,
+          "stage2": 0,
+          "missed": 0
+        }
+      },
+      {
+        "round": 10,
+        "LE1_zd": {
+          "stage1": 10,
+          "stage2": 0,
+          "missed": 0
+        }
+      },
+      {
+        "round": 11
+      },
+      {
+        "round": 12
+      }
+    ],
+    "trust": [
+      {
+        "round": 1,
+        "LE1": 0.815,
+        "LE2": 0.815,
+        "LE3": 0.815,
+        "LE4": 0.815,
+        "LE5": 0.815,
+        "LE6": 0.815,
+        "threshold": 0.815
+      },
+      {
+        "round": 2,
+        "LE1": 0.8289,
+        "LE2": 0.8289,
+        "LE3": 0.8289,
+        "LE4": 0.8289,
+        "LE5": 0.8289,
+        "LE6": 0.8289,
+        "threshold": 0.8289
+      },
+      {
+        "round": 3,
+        "LE1": 0.8417,
+        "LE2": 0.8417,
+        "LE3": 0.6868,
+        "LE4": 0.8417,
+        "LE5": 0.7105,
+        "LE6": 0.8417,
+        "threshold": 0.794
+      },
+      {
+        "round": 4,
+        "LE1": 0.8536,
+        "LE2": 0.8536,
+        "LE3": 0.6868,
+        "LE4": 0.8536,
+        "LE5": 0.5328,
+        "LE6": 0.8536,
+        "threshold": 0.7894
+      },
+      {
+        "round": 5,
+        "LE1": 0.8646,
+        "LE2": 0.8646,
+        "LE3": 0.6868,
+        "LE4": 0.8646,
+        "LE5": 0.5328,
+        "LE6": 0.8646,
+        "threshold": 0.8646
+      },
+      {
+        "round": 6,
+        "LE1": 0.8747,
+        "LE2": 0.8747,
+        "LE3": 0.6868,
+        "LE4": 0.8747,
+        "LE5": 0.5328,
+        "LE6": 0.8747,
+        "threshold": 0.8747
+      },
+      {
+        "round": 7,
+        "LE1": 0.8841,
+        "LE2": 0.8841,
+        "LE3": 0.6868,
+        "LE4": 0.8841,
+        "LE5": 0.5328,
+        "LE6": 0.8841,
+        "threshold": 0.8841
+      },
+      {
+        "round": 8,
+        "LE1": 0.8928,
+        "LE2": 0.8928,
+        "LE3": 0.6868,
+        "LE4": 0.8928,
+        "LE5": 0.5328,
+        "LE6": 0.8928,
+        "threshold": 0.8928
+      },
+      {
+        "round": 9,
+        "LE1": 0.7967,
+        "LE2": 0.9008,
+        "LE3": 0.6868,
+        "LE4": 0.9008,
+        "LE5": 0.5328,
+        "LE6": 0.9008,
+        "threshold": 0.8748
+      },
+      {
+        "round": 10,
+        "LE1": 0.6715,
+        "LE2": 0.9083,
+        "LE3": 0.6868,
+        "LE4": 0.9083,
+        "LE5": 0.5328,
+        "LE6": 0.9083,
+        "threshold": 0.8491
+      },
+      {
+        "round": 11,
+        "LE1": 0.6715,
+        "LE2": 0.9152,
+        "LE3": 0.6868,
+        "LE4": 0.9152,
+        "LE5": 0.5328,
+        "LE6": 0.9152,
+        "threshold": 0.9152
+      },
+      {
+        "round": 12,
+        "LE1": 0.6715,
+        "LE2": 0.9215,
+        "LE3": 0.6868,
+        "LE4": 0.9215,
+        "LE5": 0.5328,
+        "LE6": 0.9215,
+        "threshold": 0.9215
+      }
+    ],
+    "migrations": [
+      {
+        "from": "LE3",
+        "to": "LE2",
+        "services": [
+          "e-health"
+        ],
+        "src_trust": 0.687,
+        "threshold": 0.794,
+        "heap_ranking": [
+          [
+            "LE2",
+            0.62
+          ],
+          [
+            "LE1",
+            0.547
+          ]
+        ],
+        "round": 3
+      },
+      {
+        "from": "LE5",
+        "to": "LE6",
+        "services": [
+          "v2x"
+        ],
+        "src_trust": 0.533,
+        "threshold": 0.789,
+        "heap_ranking": [
+          [
+            "LE6",
+            0.648
+          ],
+          [
+            "LE4",
+            0.583
+          ]
+        ],
+        "round": 4
+      },
+      {
+        "from": "LE1",
+        "to": "LE2",
+        "services": [
+          "telemetry"
+        ],
+        "src_trust": 0.671,
+        "threshold": 0.849,
+        "heap_ranking": [
+          [
+            "LE2",
+            0.448
+          ]
+        ],
+        "round": 10
+      }
+    ],
+    "audits": {
+      "LE3": {
+        "entries": 9,
+        "verified": 9
+      },
+      "LE5": {
+        "entries": 8,
+        "verified": 8
+      },
+      "LE1": {
+        "entries": 2,
+        "verified": 2
+      }
+    },
+    "tampered_audit": {
+      "entries": 9,
+      "verified": 8
+    },
+    "after_feedback": {
+      "accuracy": 0.9701665124884367,
+      "detection_rate": 0.9329573934837093,
+      "precision": 0.985440105890139,
+      "recall": 0.9329573934837093,
+      "fnr": 0.06704260651629072,
+      "fpr": 0.008064516129032258,
+      "tp": 1489,
+      "tn": 2706,
+      "fp": 22,
+      "fn": 107,
+      "name": "Bi-stage + honeypot feedback",
+      "per_class": {
+        "BENIGN": 0.0081,
+        "Bot": 0.6291,
+        "DDoS": 0.9964,
+        "DoS Hulk": 0.9839,
+        "PortScan": 1.0,
+        "SSH-Patator": 1.0,
+        "Slowloris (zero-day)": 1.0
+      },
+      "stage2_share": 0.0953,
+      "us_per_flow": 10.97
+    },
+    "zero_day_stage1": 1.0,
+    "chain": {
+      "blocks": 6,
+      "transactions": 21,
+      "registered": 0,
+      "anchors": 19
+    }
+  }
+}

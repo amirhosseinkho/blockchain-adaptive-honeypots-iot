@@ -1,0 +1,61 @@
+dataset: synthetic CICIDS-style flows; 14400 flows; classes: {'BENIGN': 9000, 'DDoS': 900, 'Slowloris (zero-day)': 900, 'DoS Hulk': 900, 'Bot': 900, 'SSH-Patator': 900, 'PortScan': 900}
+
+==============================================================================
+PHASE 1  Blockchain-based authentication (Alg. 1)
+==============================================================================
+validators: ['GW1', 'GW2', 'GW3', 'GW4 (Byzantine)']  quorum = 3/4
+registered 100 entities (50 IoT devices, 50 users)
+legitimate requests accepted: 100/100  (mean consensus latency 0.062 ms)
+  Rogue / unregistered device                REJECTED  votes 1/4  (unknown entity)
+  Impersonation (cloned ID+MAC, no PUF)      REJECTED  votes 1/4  (attribute (PUF/MAC/ID) mismatch)
+  Forged key (attributes stolen, no K_pr)    REJECTED  votes 1/4  (EN(k_tg) failed to authenticate)
+  Replay of captured request                 REJECTED  votes 1/4  (replayed tag)
+  Fuzzing EN(k_tg)                           REJECTED  votes 1/4  (EN(k_tg) failed to authenticate)
+  Delayed replay (120 s old)                 REJECTED  votes 1/4  (stale timestamp)
+  Expired key lifetime                       REJECTED  votes 1/4  (key lifetime expired)
+  Replay with altered tag id                 REJECTED  votes 1/4  (tag id does not match EN(k_tg))
+  Legitimate request (control)               ACCEPTED  votes 3/4  (authenticated)
+chain: {'blocks': 27, 'transactions': 204, 'registered': 101, 'anchors': 0}  integrity OK = True
+tamper test: edited one REGISTER commitment in block 3 -> integrity OK = False, first bad block = 3
+consensus scaling: [{'validators': 4, 'byzantine': 1, 'ms_per_auth': 0.075, 'tx_per_s': 13259.4}, {'validators': 7, 'byzantine': 2, 'ms_per_auth': 0.108, 'tx_per_s': 9281.7}, {'validators': 10, 'byzantine': 3, 'ms_per_auth': 0.148, 'tx_per_s': 6746.1}, {'validators': 13, 'byzantine': 4, 'ms_per_auth': 0.179, 'tx_per_s': 5597.1}, {'validators': 16, 'byzantine': 5, 'ms_per_auth': 0.207, 'tx_per_s': 4823.0}]
+
+==============================================================================
+PHASE 2  Bi-stage IDS: Improved RF (signatures) -> DCRNN (anomalies)
+==============================================================================
+train: 9460 flows (3188 attacks, zero-day excluded)  test: 4324 flows (1596 attacks, 284 zero-day)
+IRF: 22 -> 15 features, 40 -> 70 trees (1.3s)
+   pass 1: removed ['flow_iat_std_log', 'noise_2', 'noise_1', 'noise_3', 'noise_4'] promoted [] -> 17 features, 44 trees
+   pass 2: removed ['flow_duration_log'] promoted ['psh_flag_ratio', 'fwd_pkt_len_mean', 'bytes_per_s_log', 'ack_flag_ratio'] -> 16 features, 63 trees
+   pass 3: removed ['fwd_bwd_ratio'] promoted ['fwd_packets'] -> 15 features, 70 trees
+DCRNN trained (6.7s)
+  RF only (all features)     acc 0.9156  DR 0.7807  prec 0.9881  FNR 0.2193  FPR 0.0055  zero-day DR 0.000
+  IRF only (SIDS)            acc 0.9160  DR 0.7807  prec 0.9897  FNR 0.2193  FPR 0.0048  zero-day DR 0.004
+  DCRNN only (AIDS)          acc 0.9362  DR 0.8690  prec 0.9539  FNR 0.1310  FPR 0.0246  zero-day DR 1.000
+  Bi-stage IRF->DCRNN        acc 0.9718  DR 0.9342  prec 0.9887  FNR 0.0658  FPR 0.0062  zero-day DR 1.000
+stage-1 verdicts per class:
+col_0                 malicious  normal  suspicious
+label                                              
+BENIGN                        0    2589         139
+Bot                         143      13         119
+DDoS                        224       0          52
+DoS Hulk                    185       0          63
+PortScan                    264       0           1
+SSH-Patator                 243       0           5
+Slowloris (zero-day)          0       0         284
+bi-stage cost: 11.1 us/flow; share of flows sent to DCRNN: 0.1533
+
+==============================================================================
+PHASE 3  Trust evaluation, heap-based live migration (MTD), virtual honeypots
+==============================================================================
+round  3: LE3 trust 0.687 < tau_TH 0.794 -> services ['e-health'] migrated to LE2 (heap [('LE2', 0.62), ('LE1', 0.547)]); virtual honeypot HP-LE3 deployed
+round  4: LE5 trust 0.533 < tau_TH 0.789 -> services ['v2x'] migrated to LE6 (heap [('LE6', 0.648), ('LE4', 0.583)]); virtual honeypot HP-LE5 deployed
+round  5: HP-LE3 captured 60 flows; 32 unrecognised -> new class 'HP signature #1 (HP-LE3)', SIDS retrained
+round  6: HP-LE5 captured 60 flows; SIDS already names 47 of them -> no new signature needed
+round 10: LE1 trust 0.671 < tau_TH 0.849 -> services ['telemetry'] migrated to LE2 (heap [('LE2', 0.448)]); virtual honeypot HP-LE1 deployed
+honeypot log audit: {'LE3': {'entries': 9, 'verified': 9}, 'LE5': {'entries': 8, 'verified': 8}, 'LE1': {'entries': 2, 'verified': 2}}
+after tampering one stored log entry of HP-LE3: {'entries': 9, 'verified': 8}
+chain: {'blocks': 6, 'transactions': 21, 'registered': 0, 'anchors': 19}  integrity OK = True
+  Bi-stage + honeypot feedback acc 0.9702  DR 0.9330  prec 0.9854  FNR 0.0670  FPR 0.0081  zero-day DR 1.000  stage-2 share 0.0953  cost 11.0 us/flow
+zero-day caught already at stage 1: 1.000
+
+wrote results/metrics.json and figures
